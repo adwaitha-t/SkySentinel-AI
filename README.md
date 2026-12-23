@@ -231,4 +231,86 @@ pytest
 - Total tests passed: **211**
 - Test status: PASS
 
-## 📊 Performance and
+## 📊 Performance and Benchmarking
+
+The project includes scalability experiments using simulated monitoring data.
+
+| Dataset Size | Analysis Throughput | Indexing Throughput | Search Latency |
+|---|---:|---:|---:|
+| 1,000 frames | 45,952 frames/s | 2,256 frames/s | 4.9 ms |
+| 20,000 frames | 30,191 frames/s | 1,613 frames/s | 28.4 ms |
+
+A separate benign-data experiment processed 50,000 simulated frames and generated zero alerts.
+
+These are prototype benchmark results, not guarantees of real-time performance on physical drone hardware.
+
+## 🌐 Live Deployment
+
+The project is deployed using Render.
+
+| Component | Link |
+|---|---|
+| Streamlit Dashboard | https://skysentinel-dashboard.onrender.com |
+| FastAPI Backend | https://skysentinel-api-edd5.onrender.com |
+| API Documentation | https://skysentinel-api-edd5.onrender.com/docs |
+| GitHub Repository | https://github.com/adwaitha-t/SkySentinel-AI |
+| Demo Video | [Watch Project Demo](https://drive.google.com/file/d/1o-sdrV7QsfsSKgPCChmVan_4JG2THtoe/view?usp=sharing) |
+
+*Note: Render free-tier services may take some time to respond after periods of inactivity.*
+
+## 🤖 AI-Assisted Development
+
+Claude Code was used throughout the development process to assist with:
+
+- Architecture and implementation planning.
+- Code generation and refinement.
+- Test development and execution.
+- Documentation.
+- Debugging and validation.
+- Dashboard development and testing.
+
+The project was tested using an automated suite of 211 passing tests.
+
+## ⚠️ Limitations
+
+SkySentinel AI is currently a simulation-based prototype.
+
+- It uses simulated drone frame captions and telemetry rather than actual video streams.
+- It does not perform real-time computer vision detection on drone footage.
+- Object tracking relies on available simulated identifiers and observation information.
+- Role inference based on appearance may be unreliable.
+- The current architecture focuses on a single property and drone-monitoring scenario.
+- Live Gemini API integration has not been fully validated in production.
+- SQLite is used as the prototype database.
+- Data added to ephemeral deployment storage may not persist across service restarts.
+
+## 🚀 Future Improvements
+
+Potential future development includes:
+
+- Integration with real-time drone video feeds.
+- Computer vision using YOLO or similar object-detection models.
+- Real-time drone telemetry integration.
+- Multi-drone coordination.
+- Advanced multi-object tracking.
+- Persistent cloud database integration.
+- Improved incident correlation and anomaly detection.
+- More advanced agentic investigation and response workflows.
+
+## 👩‍💻 Author
+
+**Adwaitha**
+
+Final-Year Undergraduate  
+Ceramic Engineering  
+National Institute of Technology, Rourkela
+
+### Project Links
+
+- GitHub: https://github.com/adwaitha-t/SkySentinel-AI
+- Dashboard: https://skysentinel-dashboard.onrender.com
+- Demo: https://drive.google.com/file/d/1o-sdrV7QsfsSKgPCChmVan_4JG2THtoe/view?usp=sharing
+
+---
+
+*SkySentinel AI — Turning drone observations into actionable security intelligence.*
