@@ -1,0 +1,43 @@
+# Render Blueprint: New > Blueprint > pick this repo. Creates two free web services.
+#  - skysentinel-dashboard : the Streamlit app reviewers open (runs the agent in-process)
+#  - skysentinel-api       : the FastAPI service (/docs, /health, /api/...)
+# GEMINI_API_KEY is optional; Render asks for it when the Blueprint is created (leave blank
+# to use the rule-based assistant). The SQLite index is rebuilt from the simulated session at
+# every start, so the free tier's ephemeral disk is fine.
+services:
+  - type: web
+    name: skysentinel-dashboard
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run dashboard.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: SIM_SEED
+        value: "42"
+      # Optional: set API_BASE_URL to the API service's URL to make the dashboard a pure
+      # client of the API. Left unset, the dashboard runs the pipeline in-process, which
+      # avoids waiting on a second free service's cold start.
+
+  - type: web
+    name: skysentinel-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: SIM_SEED
+        value: "42"

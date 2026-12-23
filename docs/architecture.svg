@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+    <style>
+      .box{fill:#f6f8fb;stroke:#c3ccd8;stroke-width:1.5;rx:10}
+      .t{font-size:16px;font-weight:700;fill:#1d232b}
+      .s{font-size:12.5px;fill:#4a5361}
+      .m{font-size:11.5px;fill:#6b7480;font-style:italic}
+      .lbl{font-size:11.5px;fill:#5b6472}
+      .ln{stroke:#5b6472;stroke-width:1.6;fill:none;marker-end:url(#a)}
+      .dash{stroke-dasharray:6 5}
+      .band{font-size:12px;font-weight:700;fill:#8a93a0;letter-spacing:.12em}
+    </style>
+  </defs>
+  <rect width="1200" height="760" fill="#ffffff"/>
+  <text x="30" y="36" font-size="22" font-weight="700" fill="#1d232b">SkySentinel AI · architecture</text>
+  <text x="30" y="58" class="s">One frame at a time: every stage runs as the frame arrives, and the frame is queryable as soon as it is committed.</text>
+
+  <!-- band labels -->
+  <text x="30" y="92" class="band">INGEST &amp; LIVE PIPELINE  (skysentinel/pipeline.py)</text>
+  <text x="330" y="282" class="band">STORAGE</text>
+  <text x="30" y="430" class="band">SERVING</text>
+  <text x="330" y="616" class="band">PEOPLE &amp; SYSTEMS</text>
+
+  <!-- row A: pipeline -->
+  <rect class="box" x="30" y="104" width="240" height="140" style="stroke:#9c9c9c"/>
+  <text x="46" y="130" class="t">Drone feed (simulated)</text>
+  <text x="46" y="152" class="s">simulator.py · 43 frames, 9 sorties</text>
+  <text x="46" y="170" class="s">frame = caption + telemetry</text>
+  <text x="46" y="188" class="s">(GPS, altitude, speed, battery,</text>
+  <text x="46" y="206" class="s">wind, EO/IR camera)</text>
+  <text x="46" y="230" class="m">real system: dock video + MAVLink</text>
+
+  <rect class="box" x="330" y="104" width="240" height="140" style="stroke:#338ced"/>
+  <text x="346" y="130" class="t">Perception</text>
+  <text x="346" y="152" class="s">perception.py · Detector protocol</text>
+  <text x="346" y="170" class="s">• SimulatedDetector</text>
+  <text x="346" y="188" class="s">• CaptionDetector (parses text)</text>
+  <text x="346" y="206" class="s">→ objects, colour, plate, action</text>
+  <text x="346" y="230" class="m">swap-in slot for a VLM / YOLO</text>
+
+  <rect class="box" x="630" y="104" width="240" height="140" style="stroke:#338ced"/>
+  <text x="646" y="130" class="t">Intelligence</text>
+  <text x="646" y="152" class="s">intelligence.py · memory across frames</text>
+  <text x="646" y="170" class="s">• re-ID: plate → look → continuity</text>
+  <text x="646" y="188" class="s">• visits, entries/exits, dwell</text>
+  <text x="646" y="206" class="s">• person ↔ vehicle links, roles</text>
+  <text x="646" y="230" class="m">24 h active window + plate index</text>
+
+  <rect class="box" x="930" y="104" width="240" height="140" style="stroke:#dc3c3d"/>
+  <text x="946" y="130" class="t">Alert engine</text>
+  <text x="946" y="152" class="s">alert_engine.py · 7 rules</text>
+  <text x="946" y="170" class="s">• severity, evidence, frames,</text>
+  <text x="946" y="188" class="s">  recommendation, confidence</text>
+  <text x="946" y="206" class="s">• escalation + incident grouping</text>
+  <text x="946" y="230" class="m">raised on the frame that triggers it</text>
+
+  <path class="ln" d="M270,174 H326"/>
+  <path class="ln" d="M570,174 H626"/>
+  <path class="ln" d="M870,174 H926"/>
+
+  <!-- row B: storage -->
+  <rect class="box" x="330" y="294" width="840" height="96" style="stroke:#00a888"/>
+  <text x="346" y="320" class="t">Frame index · SQLite (SQLAlchemy)   database.py</text>
+  <text x="346" y="342" class="s">tables: sessions · zones · frames · detections · tracks · events · alerts · alert_frames   +   FTS5 full-text index on captions</text>
+  <text x="346" y="362" class="s">B-tree indexes on time, zone, object, plate · WAL mode · one commit per frame (live) or bulk mode</text>
+  <text x="346" y="380" class="m">queries: by time, object, colour, zone, activity, plate, free text, "frames for alert", "all truck events"</text>
+  <path class="ln" d="M450,244 V290"/>
+  <path class="ln" d="M750,244 V290"/>
+  <path class="ln" d="M1050,244 V290"/>
+  <text x="1058" y="272" class="lbl">per-frame sink</text>
+
+  <!-- row C: serving -->
+  <rect class="box" x="330" y="442" width="240" height="120"/>
+  <text x="346" y="468" class="t">MonitoringService</text>
+  <text x="346" y="490" class="s">service.py · one entry point</text>
+  <text x="346" y="508" class="s">rebuilds the demo at start-up,</text>
+  <text x="346" y="526" class="s">ingests typed frames live,</text>
+  <text x="346" y="544" class="s">runs the scale benchmark</text>
+
+  <rect class="box" x="630" y="442" width="240" height="120"/>
+  <text x="646" y="468" class="t">FastAPI</text>
+  <text x="646" y="490" class="s">main.py · REST + /docs</text>
+  <text x="646" y="508" class="s">/api/frames · /api/alerts</text>
+  <text x="646" y="526" class="s">/api/objects/{name}/events</text>
+  <text x="646" y="544" class="s">/api/assistant/ask · POST /api/frames</text>
+
+  <rect class="box" x="930" y="442" width="240" height="120"/>
+  <text x="946" y="468" class="t">Streamlit dashboard</text>
+  <text x="946" y="490" class="s">dashboard.py · 10 pages</text>
+  <text x="946" y="508" class="s">overview, live monitor, alerts,</text>
+  <text x="946" y="526" class="s">timeline, search, telemetry,</text>
+  <text x="946" y="544" class="s">AI chat, add-a-frame</text>
+
+  <rect class="box" x="30" y="442" width="240" height="120" style="stroke:#9887ef"/>
+  <text x="46" y="468" class="t">AI assistant</text>
+  <text x="46" y="490" class="s">ai_assistant.py</text>
+  <text x="46" y="508" class="s">1 route question → retrieve facts</text>
+  <text x="46" y="526" class="s">2 LLM writes · 3 check citations</text>
+  <text x="46" y="544" class="s">4 else rule-based answer</text>
+
+  <path class="ln" d="M450,390 V438"/>
+  <path class="ln" d="M570,502 H626"/>
+  <path class="ln" d="M520,442 V418 H1050 V438"/>
+  <path class="ln" d="M326,502 H274" />
+  <path class="ln dash" d="M926,540 H874"/>
+  <text x="878" y="582" class="lbl">optional: API_BASE_URL</text>
+  <text x="878" y="596" class="lbl">(dashboard as HTTP client)</text>
+  <path class="ln dash" d="M326,342 H150 V438"/>
+  <text x="158" y="334" class="lbl">reads facts from the index</text>
+
+  <!-- row D -->
+  <rect class="box" x="30" y="628" width="240" height="84" style="stroke-dasharray:6 5;stroke:#9887ef"/>
+  <text x="46" y="654" class="t">Gemini (optional)</text>
+  <text x="46" y="676" class="s">GEMINI_API_KEY env var</text>
+  <text x="46" y="694" class="s">no key → rule-based, same facts</text>
+  <path class="ln" d="M150,562 V624"/>
+
+  <rect class="box" x="630" y="628" width="240" height="84"/>
+  <text x="646" y="654" class="t">Integrations</text>
+  <text x="646" y="676" class="s">VMS, ticketing, guard app,</text>
+  <text x="646" y="694" class="s">other agents (JSON over HTTP)</text>
+  <path class="ln" d="M750,624 V566"/>
+
+  <rect class="box" x="930" y="628" width="240" height="84"/>
+  <text x="946" y="654" class="t">Security operator</text>
+  <text x="946" y="676" class="s">reviews alerts, asks questions,</text>
+  <text x="946" y="694" class="s">searches footage by object/time</text>
+  <path class="ln" d="M1050,624 V566"/>
+
+  <text x="30" y="744" class="m">Solid arrows: data flow in the deployed demo. Dashed: optional paths. Everything in the top band runs per frame in ~0.07 ms; indexing (~2k frames/s) is the throughput limit.</text>
+</svg>

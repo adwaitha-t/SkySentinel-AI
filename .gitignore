@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+data/*.db
+data/*.db-*
+.DS_Store
+.streamlit/secrets.toml
+FlytBase*.pdf
+.claude/
+docs/*.html

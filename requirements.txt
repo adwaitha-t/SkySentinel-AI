@@ -1,0 +1,17 @@
+# Core
+pydantic>=2.6,<3
+python-dotenv>=1.0
+SQLAlchemy>=2.0,<3
+pandas>=2.1
+# API
+fastapi>=0.110
+uvicorn[standard]>=0.29
+httpx>=0.27
+# Dashboard
+streamlit>=1.35
+plotly>=5.20
+requests>=2.31
+# AI assistant (optional at runtime: a rule-based fallback is used without a key)
+google-genai>=1.0
+# Testing
+pytest>=8.0
